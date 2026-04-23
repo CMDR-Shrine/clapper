@@ -1,3 +1,4 @@
+from google.genai import types
 import os
 
 def get_file_content(working_directory, file_path):
@@ -19,8 +20,8 @@ def get_file_content(working_directory, file_path):
             if f.read(MAX_CHARS + 1) != "":
                 file_content_string += f'[...File "{file_path}" truncated at {MAX_CHARS} characters]'
 
-    except:
-        return f"whoops something went wrong, likley must revise your file paths"
+    except Exception as e:
+        return f"Error: whoops something went wrong, {e}"
 
 
 
@@ -29,8 +30,19 @@ def get_file_content(working_directory, file_path):
     return file_content_string
 
 
-
-
-testing = get_file_content("clapper_the_ai_agent","main.py")
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="returns a string of a specified files content. output max 10000 characters. will tell you if there is more than that though ",
+    parameters=types.Schema(
+        required=["file_path"],
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="direct filepath with with you wish view contents of file",
+            ),
+        },
+    ),
+)
 
 
